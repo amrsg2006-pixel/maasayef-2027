@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جروب مصايف لكل الجيزة | مصيف مطروح 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0077B6;
+      --turquoise: #00A8B5;
+      --turquoise-light: #E6F8FA;
+      --sand: #F4D35E;
+      --sand-light: #FFF8E7;
+      --text: #102A43;
+      --muted: #486581;
+      --white: #FFFFFF;
+      --success: #0E9F6E;
+      --success-bg: #DEF7EC;
+      --warning: #D97706;
+      --warning-bg: #FEF3C7;
+      --danger: #E02424;
+      --danger-bg: #FDE8E8;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0, 119, 182, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--turquoise-light) 0%, var(--white) 35%, var(--sand-light) 100%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, rgba(0, 119, 182, 0.88), rgba(0, 168, 181, 0.78)),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: 70px 20px 90px;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--sand);
+      color: var(--text);
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.95;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-sand {
+      background: var(--sand);
+      color: var(--text);
+      box-shadow: 0 6px 18px rgba(244, 211, 94, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.18);
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--turquoise));
+      color: var(--white);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 40px 0 24px;
+    }
+
+    .section-title h2 {
+      color: var(--primary);
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Info Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 168, 181, 0.12);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .status-available { background: var(--success-bg); color: var(--success); }
+    .status-limited { background: var(--warning-bg); color: var(--warning); }
+    .status-full { background: var(--danger-bg); color: var(--danger); }
+
+    /* Table */
+    .table-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      border: 1px solid rgba(0, 168, 181, 0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      text-align: center;
+    }
+
+    thead {
+      background: linear-gradient(135deg, var(--primary), var(--turquoise));
+      color: var(--white);
+    }
+
+    th, td {
+      padding: 13px 10px;
+      border-bottom: 1px solid #E6F2F5;
+      font-size: 0.96rem;
+    }
+
+    tbody tr:hover {
+      background: var(--sand-light);
+    }
+
+    .note-tag {
+      display: inline-block;
+      background: var(--sand);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+
+    /* Rules */
+    .rules-list {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      border-right: 6px solid var(--turquoise);
+    }
+
+    .rules-list ol {
+      padding-right: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .rules-list li {
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    /* Booking Form */
+    .booking-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      max-width: 680px;
+      margin: 0 auto;
+      border-top: 6px solid var(--sand);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #CFE3E8;
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #F9FDFF;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--turquoise);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      text-align: center;
+      padding: 32px 18px;
+      margin-top: 40px;
+    }
+
+    .admin-trigger {
+      cursor: pointer;
+      user-select: none;
+      font-weight: 800;
+      color: var(--sand);
+      text-decoration: underline dotted rgba(244,211,94,0.6);
+    }
+
+    /* Admin Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 42, 67, 0.65);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius);
+      max-width: 760px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--turquoise-light);
+      padding-bottom: 10px;
+    }
+
+    .close-btn {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #EEF5F7;
+      flex-wrap: wrap;
+    }
+
+    .admin-row select {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #CFE3E8;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Cover -->
+  <header class="hero" id="heroSection">
+    <div class="hero-inner">
+      <div class="badge">🌊 موسم مطروح 2027 • برج بلازا البوسيت</div>
+      <h1>جروب مصايف لكل الجيزة</h1>
+      <p>
+        احجز مصيفك في أرقى أماكن مطروح (البوسيت - شارع فندق القصر الرئيسي)، 7 دقائق للكورنيش وجيلاتي عزة والسيرك والسينما ومول أهل مصر.
+        شقق مجهزة بالكامل: غسالة، سخان، ثلاجة، شاشة، بوتجاز، غاز، وجميع أدوات المطبخ والحمام.
+      </p>
+      <div class="hero-actions">
+        <a href="#schedule" class="btn btn-sand">📅 جدول الأفواج والأسعار</a>
+        <a href="#booking" class="btn btn-outline">✍️ احجز مكانك الآن</a>
+        <a href="https://wa.me/201140933237" target="_blank" class="btn btn-whatsapp">💬 تواصل واتساب</a>
+      </div>
+    </div>
+    <div class="wave">
+      <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px;display:block;">
+        <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0V40Z" fill="#E6F8FA"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Pickup Points -->
+    <section id="pickup">
+      <div class="section-title">
+        <h2>🚌 أماكن ومواعيد التحرك</h2>
+        <p>ميعاد التحرك كل رحلة يوم الخميس مساءً من كل أسبوع (الأماكن ثابتة للركوب والنزول)</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>📍 الحوامدية</h3>
+          <p>أمام المجلس</p>
+        </div>
+        <div class="card">
+          <h3>📍 البدرشين</h3>
+          <p>أمام البنك الأهلي على الطريق السريع</p>
+        </div>
+        <div class="card">
+          <h3>📍 المنيب</h3>
+          <p>أمام كشري زيزو</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule & Prices -->
+    <section id="schedule">
+      <div class="section-title">
+        <h2>📅 جدول الأفواج والأسعار (موسم 2027)</h2>
+        <p>السعر شامل الانتقالات بأحدث الأتوبيسات المكيفة (أسبوع 8 أيام / 7 ليالي)</p>
+      </div>
+
+      <div class="legend">
+        <span class="status-pill status-available">● متاح للحجز</span>
+        <span class="status-pill status-limited">● فاضل مكان واحد</span>
+        <span class="status-pill status-full">● مكتمل</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>اليوم</th>
+              <th>الفوج</th>
+              <th>حجرتين علوي</th>
+              <th>حجرتين علوي (5 سراير / 5 كراسي)</th>
+              <th>ثلاث حجرات علوي (6 سراير / 5 كراسي)</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="tripsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking">
+      <div class="section-title">
+        <h2>✍️ طلب حجز سريع عبر واتساب</h2>
+        <p>اختار الفوج ونوع الشقة وهتتبعت رسالتك جاهزة مباشرة للأستاذ عمر سيد</p>
+      </div>
+      <div class="booking-box">
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="customerName">الاسم الثلاثي</label>
+            <input type="text" id="customerName" required placeholder="اكتب اسمك هنا" />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">رقم الموبايل</label>
+            <input type="tel" id="customerPhone" required placeholder="01xxxxxxxxx" />
+          </div>
+          <div class="form-group">
+            <label for="selectedWeek">اختر الفوج</label>
+            <select id="selectedWeek" required></select>
+          </div>
+          <div class="form-group">
+            <label for="selectedUnit">نوع الشقة</label>
+            <select id="selectedUnit" required>
+              <option value="حجرتين علوي (4 مقاعد)">حجرتين علوي (4 مقاعد)</option>
+              <option value="حجرتين علوي (5 سراير / 5 مقاعد)">حجرتين علوي (5 سراير / 5 مقاعد)</option>
+              <option value="ثلاث حجرات علوي (6 سراير / 5 مقاعد)">ثلاث حجرات علوي (6 سراير / 5 مقاعد)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pickupPoint">مكان التحرك</label>
+            <select id="pickupPoint" required>
+              <option value="الحوامدية - أمام المجلس">الحوامدية - أمام المجلس</option>
+              <option value="البدرشين - أمام البنك الأهلي">البدرشين - أمام البنك الأهلي على الطريق السريع</option>
+              <option value="المنيب - أمام كشري زيزو">المنيب - أمام كشري زيزو</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">إرسال طلب الحجز على واتساب 💬</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section id="rules">
+      <div class="section-title">
+        <h2>📋 التعليمات والشروط الهامة</h2>
+        <p>يرجى قراءة التعليمات جيداً قبل تأكيد الحجز</p>
+      </div>
+      <div class="rules-list">
+        <ol>
+          <li>السعر شامل الانتقالات بأحدث الأتوبيسات المكيفة أسبوع (8 أيام / 7 ليالي). يتم دفع مقدم حجز 1000 جنيه، والحجز بأسبقية الدفع، ولا يجوز إلغاء الحجز إلا في وجود البديل بمعرفة العميل. وحجز الكراسي الزيادة في الباص بأسبقية الحجز.</li>
+          <li>يتم دفع تأمين مبلغ 600 جنيه: يُسترد عند تسليم الشقة مبلغ 350 جنيه ويُخصم مبلغ 250 جنيه خدمات. وفي حالة وجود أي تلفيات يتم عملها قبل المغادرة على حساب العميل ويُخصم من قيمة التأمين.</li>
+          <li>السعر شامل عدد 4 مقاعد في الباص للشقة الحجرتين، والشقة الحجرتين (5 سراير) عدد 5 مقاعد، وعدد 5 مقاعد للشقة الثلاث حجرات. المقعد الزيادة 750 جنيه ذهاب وعودة. الحد الأقصى بالشقة الحجرتين بالأطفال 6 أفراد، والثلاث حجرات 8 أفراد، وأي فرد زيادة يتم دفع 750 جنيه أو مغادرة الشقة.</li>
+          <li>الالتزام بمواعيد السفر وتحرك الأتوبيس التي سيتم الإبلاغ عنها قبل الرحلة بيوم، والالتزام بأماكن التجمع المعلن عنها للركوب والنزول (الحوامدية أمام المجلس - البدرشين أمام البنك الأهلي - المنيب أمام كشري زيزو).</li>
+          <li>في حالة زيادة الوقود من تاريخ إعلان المصيف في 10 / 11 / 2026 يتم دفع مبلغ 250 جنيه للشقة الحجرتين ومبلغ 300 جنيه للشقة الثلاث حجرات و50 جنيه لكل كرسي زيادة عن الأسعار الموجودة بالجدول لكل مرة يزيد فيها السولار.</li>
+          <li>ممنوع اصطحاب الدراجات الخاصة بالأطفال بأنواعها والحيوانات، وغير مسموح بارتجاع القارورات الفارغة أو اصطحاب قارورات مياه أثناء الذهاب.</li>
+          <li>يقوم الجروب بتنفيذ برنامج رحلات خلال الأسبوع لمن يرغب بالاتفاق مع المشرف.</li>
+          <li>في حالة تسليم الشقة غير نظيفة (أدوات مطبخ، ثلاجة، بوتجاز، حمام، أو نظافة عامة) يتم خصم مبلغ 300 جنيه ويتم التوقيع على إقرار بتعليمات المصيف والالتزام بها.</li>
+          <li>التسليم والتسلم عن طريق مشرف من مطروح، ويتم مغادرة الشقة قبل وصول الأتوبيس بساعة ونصف، ويوجد أماكن مخصصة للانتظار داخل البرج.</li>
+          <li>هدية الجروب: رحلة مجانية انتقالات فقط لعدد الأسرة الرئيسي (الحجرتين 4 أفراد، والثلاث حجرات 5 أفراد) والكرسي الزيادة 60 جنيه إلى شاطئ كليوباترا أو الأبيض أو أكوا هاوس.</li>
+          <li>الشنط بحد أقصى 2 شنطة كبيرة للحجرتين أو 3 شنط كبار للشقة الثلاث غرف وأيس بوكس واحد لكل شقة.</li>
+          <li>في حالة رغبة العميل بإلغاء الكراسي يتم خصم 2000 جنيه للشقة الحجرتين و2500 جنيه للشقة الثلاث حجرات من سعر الرحلة.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p style="font-size:1.1rem;font-weight:700;margin-bottom:6px;">جروب مصايف لكل الجيزة — مصيف مطروح 2027</p>
+    <p>للحجز والاستفسار: <span id="adminTrigger" class="admin-trigger" title="عمر سيد">عمر سيد</span> — <a href="tel:01140933237" style="color:#fff;text-decoration:none;font-weight:700;">01140933237</a></p>
+  </footer>
+
+  <!-- Hidden Admin Modal (Opens on 3 clicks on عمر سيد) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="color:var(--primary);">⚙️ لوحة التحكم (وضع الأدمن)</h3>
+        <button class="close-btn" id="closeAdminBtn">إغلاق</button>
+      </div>
+
+      <div class="form-group" style="background:var(--turquoise-light);padding:14px;border-radius:12px;">
+        <label for="coverUpload">🖼️ تغيير صورة الغلاف (صورة البحر الخاصة بك)</label>
+        <input type="file" id="coverUpload" accept="image/*" />
+      </div>
+
+      <div id="adminTripsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const defaultTrips = [
+      { id: 1, day: 'الخميس', date: '2027/6/3', p1: 8000, p2: 9000, p3: 9500, note: '', status: 'available' },
+      { id: 2, day: 'الخميس', date: '2027/6/10', p1: 8000, p2: 9000, p3: 9500, note: '', status: 'available' },
+      { id: 3, day: 'الخميس', date: '2027/6/17', p1: 8000, p2: 9000, p3: 9500, note: '', status: 'available' },
+      { id: 4, day: 'الخميس', date: '2027/6/24', p1: 8300, p2: 9500, p3: 9800, note: '', status: 'available' },
+      { id: 5, day: 'الخميس', date: '2027/7/1', p1: 10000, p2: 10900, p3: 11500, note: '', status: 'available' },
+      { id: 6, day: 'الخميس', date: '2027/7/8', p1: 10000, p2: 10900, p3: 11500, note: '', status: 'available' },
+      { id: 7, day: 'الخميس', date: '2027/7/15', p1: 10200, p2: 11200, p3: 11800, note: '', status: 'available' },
+      { id: 8, day: 'الخميس', date: '2027/7/22', p1: 10300, p2: 11300, p3: 11900, note: '', status: 'available' },
+      { id: 9, day: 'الخميس', date: '2027/7/29', p1: 10300, p2: 11300, p3: 11900, note: '', status: 'available' },
+      { id: 10, day: 'الخميس', date: '2027/8/5', p1: 10500, p2: 11500, p3: 12000, note: '', status: 'available' },
+      { id: 11, day: 'الخميس', date: '2027/8/12', p1: 10500, p2: 11500, p3: 12000, note: '', status: 'available' },
+      { id: 12, day: 'الخميس', date: '2027/8/19', p1: 10500, p2: 11500, p3: 12000, note: '', status: 'available' },
+      { id: 13, day: 'الخميس', date: '2027/8/26', p1: 10500, p2: 11500, p3: 12000, note: '', status: 'available' },
+      { id: 14, day: 'الخميس', date: '2027/9/2', p1: 9000, p2: 9800, p3: 10500, note: '', status: 'available' },
+      { id: 15, day: 'الخميس', date: '2027/9/9', p1: 8000, p2: 9000, p3: 9300, note: '', status: 'available' },
+      { id: 16, day: 'الخميس', date: '2027/9/16', p1: 7500, p2: 8300, p3: 9000, note: '', status: 'available' },
+      { id: 17, day: 'الخميس', date: '2027/9/23', p1: 5000, p2: 6000, p3: 6400, note: 'ذهاب فقط', status: 'available' }
+    ];
+
+    let trips = JSON.parse(localStorage.getItem('masayef_trips_2027')) || defaultTrips;
+    const savedCover = localStorage.getItem('masayef_cover_2027');
+    if (savedCover) applyCover(savedCover);
+
+    function applyCover(src) {
+      document.getElementById('heroSection').style.background =
+        `linear-gradient(135deg, rgba(0, 119, 182, 0.72), rgba(0, 168, 181, 0.58)), url('${src}') center/cover no-repeat`;
+    }
+
+    function getStatusInfo(status) {
+      if (status === 'limited') return { text: 'فاضل مكان واحد', cls: 'status-limited' };
+      if (status === 'full') return { text: 'مكتمل', cls: 'status-full' };
+      return { text: 'متاح للحجز', cls: 'status-available' };
+    }
+
+    function renderTrips() {
+      const tbody = document.getElementById('tripsTableBody');
+      const select = document.getElementById('selectedWeek');
+      tbody.innerHTML = '';
+      select.innerHTML = '';
+
+      trips.forEach(t => {
+        const info = getStatusInfo(t.status);
+        const noteHtml = t.note ? `<span class="note-tag">${t.note}</span>` : '';
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${t.id}</strong></td>
+            <td>${t.day}</td>
+            <td><strong>${t.date}</strong> ${noteHtml}</td>
+            <td>${t.p1.toLocaleString()} ج</td>
+            <td>${t.p2.toLocaleString()} ج</td>
+            <td>${t.p3.toLocaleString()} ج</td>
+            <td><span class="status-pill ${info.cls}">${info.text}</span></td>
+            <td>
+              ${t.status === 'full'
+                ? '<span style="color:#999;font-size:0.85rem;">غير متاح</span>'
+                : `<button class="btn btn-primary" style="padding:6px 14px;font-size:0.85rem;" onclick="pickWeek(${t.id})">احجز</button>`
+              }
+            </td>
+          </tr>
+        `;
+
+        if (t.status !== 'full') {
+          select.innerHTML += `<option value="فوج ${t.id} - ${t.day} ${t.date} ${t.note ? '('+t.note+')' : ''}">فوج ${t.id} - ${t.day} ${t.date} ${t.note ? '('+t.note+')' : ''}</option>`;
+        }
+      });
+    }
+
+    function pickWeek(id) {
+      const t = trips.find(x => x.id === id);
+      if (!t) return;
+      const val = `فوج ${t.id} - ${t.day} ${t.date} ${t.note ? '('+t.note+')' : ''}`;
+      document.getElementById('selectedWeek').value = val;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Booking Form -> WhatsApp
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const week = document.getElementById('selectedWeek').value;
+      const unit = document.getElementById('selectedUnit').value;
+      const pickup = document.getElementById('pickupPoint').value;
+
+      const msg = `مرحباً أستاذ عمر، أرغب في حجز مصيف مطروح 2027 (برج بلازا البوسيت):\n- الاسم: ${name}\n- رقم الموبايل: ${phone}\n- الفوج: ${week}\n- نوع الشقة: ${unit}\n- مكان التحرك: ${pickup}`;
+      window.open(`https://wa.me/201140933237?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // Hidden Admin Trigger (3 rapid clicks on عمر سيد)
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById('adminTrigger').addEventListener('click', () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      if (clickCount >= 3) {
+        clickCount = 0;
+        openAdmin();
+      } else {
+        clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
+      }
+    });
+
+    function openAdmin() {
+      const list = document.getElementById('adminTripsList');
+      list.innerHTML = '';
+      trips.forEach((t, idx) => {
+        list.innerHTML += `
+          <div class="admin-row">
+            <div><strong>فوج ${t.id}:</strong> ${t.day} ${t.date} ${t.note ? `(${t.note})` : ''}</div>
+            <select onchange="updateTripStatus(${idx}, this.value)">
+              <option value="available" ${t.status === 'available' ? 'selected' : ''}>متاح للحجز</option>
+              <option value="limited" ${t.status === 'limited' ? 'selected' : ''}>فاضل مكان واحد</option>
+              <option value="full" ${t.status === 'full' ? 'selected' : ''}>مكتمل</option>
+            </select>
+          </div>
+        `;
+      });
+      document.getElementById('adminModal').classList.add('open');
+    }
+
+    function updateTripStatus(idx, status) {
+      trips[idx].status = status;
+      localStorage.setItem('masayef_trips_2027', JSON.stringify(trips));
+      renderTrips();
+    }
+
+    document.getElementById('closeAdminBtn').addEventListener('click', () => {
+      document.getElementById('adminModal').classList.remove('open');
+    });
+
+    document.getElementById('coverUpload').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        applyCover(evt.target.result);
+        try { localStorage.setItem('masayef_cover_2027', evt.target.result); } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+    });
+
+    renderTrips();
+  </script>
+</body>
+</html>
